@@ -1,5 +1,7 @@
 # Catamarca en números · Censo 2022
 
+🌐 **Sitio publicado:** <https://analisiscenso-catamarca.vercel.app>
+
 Tablero web interactivo con datos poblacionales de la provincia de Catamarca
 (Argentina) surgidos del **Censo Nacional de Población, Hogares y Viviendas 2022**
 (INDEC). La página tiene una portada y tres secciones navegables desde un menú
