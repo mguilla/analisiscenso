@@ -1,0 +1,6 @@
+# Dependencias y artefactos locales
+node_modules/
+.vercel/
+*.log
+.DS_Store
+Thumbs.db

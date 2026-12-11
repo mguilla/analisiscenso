@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catamarca en números · Censo 2022</title>
+  <meta name="description" content="Tablero interactivo con datos poblacionales de Catamarca del Censo Nacional 2022: distribución por provincia, edad y género, y población por departamento." />
+  <meta name="theme-color" content="#e0f2fe" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230ea5e9'/%3E%3Cpath d='M8 46l14-22 9 14 6-9 19 17z' fill='%23fff'/%3E%3Ccircle cx='46' cy='18' r='6' fill='%23bae6fd'/%3E%3C/svg%3E" />
+  <link rel="preload" as="image" href="assets/hero-catamarca.jpg" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Menú principal">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img" aria-hidden="true">
+            <rect width="48" height="48" rx="13" fill="currentColor"/>
+            <path d="M6 35l10-16 7 10 4.5-6.5L42 35z" fill="#fff"/>
+            <circle cx="35" cy="14" r="4.5" fill="#bae6fd"/>
+          </svg>
+        </span>
+        <div class="brand-text">
+          <p class="brand-title">Censo 2022</p>
+          <p class="brand-sub">Catamarca · Argentina</p>
+        </div>
+        <button class="icon-btn sidebar-close" type="button" aria-label="Cerrar menú" data-close-menu>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+
+      <nav class="nav" aria-label="Secciones del tablero">
+        <button class="nav-item is-active" type="button" data-target="portada" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M3 11.5L12 4l9 7.5M5.5 10v9h13v-9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="nav-text">Portada</span>
+        </button>
+
+        <p class="nav-label">Secciones</p>
+
+        <button class="nav-item" type="button" data-target="pais">
+          <span class="nav-num" aria-hidden="true">01</span>
+          <span class="nav-text">País</span>
+          <span class="nav-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button class="nav-item" type="button" data-target="edad">
+          <span class="nav-num" aria-hidden="true">02</span>
+          <span class="nav-text">Edad y Género</span>
+          <span class="nav-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <button class="nav-item" type="button" data-target="deptos">
+          <span class="nav-num" aria-hidden="true">03</span>
+          <span class="nav-text">Departamentos</span>
+          <span class="nav-arrow" aria-hidden="true">→</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <p class="foot-label">Fuente de los datos</p>
+        <p>INDEC · Censo Nacional de Población, Hogares y Viviendas 2022.</p>
+        <a href="https://censo.gob.ar/index.php/datos_definitivos/" target="_blank" rel="noopener">Datos definitivos ↗</a>
+      </div>
+    </aside>
+
+    <div class="backdrop" id="backdrop" hidden></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" type="button" id="menuBtn" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menú">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <p class="topbar-title">Censo 2022 · Catamarca</p>
+        <span class="topbar-badge">TP2</span>
+      </header>
+
+      <main id="contenido">
+
+        <!-- ================= PORTADA ================= -->
+        <section class="section section--portada is-entering" id="portada" data-section aria-labelledby="portada-title">
+          <div class="hero">
+            <div class="hero-bg" aria-hidden="true"></div>
+            <div class="hero-inner">
+              <span class="eyebrow">Censo Nacional 2022 · Resultados definitivos</span>
+              <h1 class="hero-title" id="portada-title">Catamarca<br /><span>en números</span></h1>
+              <p class="hero-lead">
+                Un recorrido visual por los datos poblacionales de la provincia:
+                cuánto representa Catamarca en el país, cómo se compone por edad y
+                género, y cómo se distribuye la población en sus departamentos.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" type="button" data-target="pais">
+                  Explorar los datos
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <button class="btn btn-ghost" type="button" data-target="deptos">Ver departamentos</button>
+              </div>
+            </div>
+
+            <div class="hero-kpis" aria-label="Indicadores principales de Catamarca">
+              <article class="kpi">
+                <p class="kpi-label">Población</p>
+                <p class="kpi-value" data-count="429562">429.562</p>
+                <p class="kpi-note">habitantes en 2022</p>
+              </article>
+              <article class="kpi">
+                <p class="kpi-label">Hogares</p>
+                <p class="kpi-value" data-count="135153">135.153</p>
+                <p class="kpi-note">en viviendas particulares</p>
+              </article>
+              <article class="kpi">
+                <p class="kpi-label">Superficie</p>
+                <p class="kpi-value" data-count="101486" data-suffix=" km²">101.486 km²</p>
+                <p class="kpi-note">km² de territorio provincial</p>
+              </article>
+              <article class="kpi">
+                <p class="kpi-label">Densidad</p>
+                <p class="kpi-value" data-count="4.2" data-decimals="1">4,2</p>
+                <p class="kpi-note">habitantes por km²</p>
+              </article>
+            </div>
+
+            <p class="hero-credit">
+              Foto: Cuesta del Portezuelo, Catamarca —
+              <a href="https://commons.wikimedia.org/wiki/File:Cuesta_del_Portezuelo,_Catamarca.JPG" target="_blank" rel="noopener">Octavio Campos</a>,
+              CC BY-SA 4.0, Wikimedia Commons.
+            </p>
+          </div>
+
+          <div class="portada-grid">
+            <a class="portada-card" href="#pais" data-target="pais">
+              <span class="portada-num">01</span>
+              <h2>País</h2>
+              <p>Cómo se reparte la población argentina entre las 24 jurisdicciones y qué lugar ocupa Catamarca.</p>
+              <span class="portada-link">Ver sección <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="portada-card" href="#edad" data-target="edad">
+              <span class="portada-num">02</span>
+              <h2>Edad y Género</h2>
+              <p>La composición por sexo de Catamarca y la estructura de la población por grupos de edad.</p>
+              <span class="portada-link">Ver sección <span aria-hidden="true">→</span></span>
+            </a>
+            <a class="portada-card" href="#deptos" data-target="deptos">
+              <span class="portada-num">03</span>
+              <h2>Departamentos</h2>
+              <p>Los 16 departamentos de Catamarca ordenados por su población según el Censo 2022.</p>
+              <span class="portada-link">Ver sección <span aria-hidden="true">→</span></span>
+            </a>
+          </div>
+        </section>
+
+        <!-- ================= 01 PAÍS ================= -->
+        <section class="section" id="pais" data-section aria-labelledby="pais-title" hidden>
+          <header class="section-head is-entering">
+            <span class="eyebrow">Sección 01</span>
+            <h2 id="pais-title">País</h2>
+            <p>
+              Distribución de la población del país entre las 24 jurisdicciones.
+              Cada porción del gráfico representa el porcentaje de habitantes de
+              una provincia sobre el total nacional del Censo 2022.
+            </p>
+          </header>
+
+          <div class="grid grid--chart-legend">
+            <article class="card card--chart">
+              <div class="card-head">
+                <div>
+                  <h3>Población por provincia</h3>
+                  <p class="card-sub">Porcentaje sobre el total del país · 2022</p>
+                </div>
+                <span class="badge">24 jurisdicciones</span>
+              </div>
+              <div class="chart-wrap chart-wrap--donut">
+                <canvas id="chartPais" role="img" aria-label="Gráfico de torta con la participación porcentual de cada provincia en la población total del país"></canvas>
+              </div>
+              <p class="chart-note">
+                Total país: <strong>45.892.285</strong> habitantes. Buenos Aires concentra
+                el 38,2% y Catamarca el 0,94% (puesto 20 de 24).
+              </p>
+            </article>
+
+            <article class="card card--legend">
+              <div class="card-head">
+                <div>
+                  <h3>Participación provincial</h3>
+                  <p class="card-sub">Población 2022 y % del total</p>
+                </div>
+              </div>
+              <div class="legend legend--scroll" id="legendPais" aria-label="Detalle por provincia"></div>
+              <p class="legend-hint">Hacé clic en una provincia para resaltarla u ocultarla.</p>
+            </article>
+          </div>
+
+          <div class="insights">
+            <article class="insight">
+              <p class="insight-label">Catamarca en el país</p>
+              <p class="insight-value">0,94%</p>
+              <p class="insight-text">de la población argentina: 429.562 de 45.892.285 habitantes.</p>
+            </article>
+            <article class="insight">
+              <p class="insight-label">Crecimiento 2010–2022</p>
+              <p class="insight-value">+16,8%</p>
+              <p class="insight-text">Catamarca pasó de 367.828 a 429.562 habitantes.</p>
+            </article>
+            <article class="insight">
+              <p class="insight-label">Densidad</p>
+              <p class="insight-value">4,2</p>
+              <p class="insight-text">habitantes por km², una de las más bajas del país.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= 02 EDAD Y GÉNERO ================= -->
+        <section class="section" id="edad" data-section aria-labelledby="edad-title" hidden>
+          <header class="section-head is-entering">
+            <span class="eyebrow">Sección 02</span>
+            <h2 id="edad-title">Edad y Género</h2>
+            <p>
+              Composición de la población de Catamarca por sexo registrado al nacer
+              y estructura por grupos de edad y sexo.
+            </p>
+          </header>
+
+          <div class="grid grid--chart-legend">
+            <article class="card card--chart">
+              <div class="card-head">
+                <div>
+                  <h3>Mujeres y varones en Catamarca</h3>
+                  <p class="card-sub">Porcentaje sobre la población provincial · 2022</p>
+                </div>
+                <span class="badge">Catamarca</span>
+              </div>
+              <div class="chart-wrap chart-wrap--donut">
+                <canvas id="chartGenero" role="img" aria-label="Gráfico de torta con el porcentaje de mujeres y varones en Catamarca"></canvas>
+              </div>
+              <div class="legend legend--inline" id="legendGenero" aria-label="Detalle por sexo"></div>
+            </article>
+
+            <article class="card card--insights">
+              <div class="card-head">
+                <div>
+                  <h3>Lectura rápida</h3>
+                  <p class="card-sub">Indicadores de género y edad</p>
+                </div>
+              </div>
+              <ul class="stat-list">
+                <li>
+                  <span class="stat-value">51 de cada 100</span>
+                  <span class="stat-text">habitantes de Catamarca son mujeres (219.098 personas).</span>
+                </li>
+                <li>
+                  <span class="stat-value">104,1</span>
+                  <span class="stat-text">mujeres por cada 100 varones (índice de feminidad).</span>
+                </li>
+                <li>
+                  <span class="stat-value">31 años</span>
+                  <span class="stat-text">es la edad mediana de la población provincial.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <article class="card card--chart card--full">
+            <div class="card-head">
+              <div>
+                <h3>Población por grupo de edad y sexo</h3>
+                <p class="card-sub">Comparación de mujeres y varones en cada rango de edad</p>
+              </div>
+              <span class="badge badge--soft">Total país · hoja 12 Edades</span>
+            </div>
+            <div class="chart-wrap chart-wrap--bars">
+              <canvas id="chartEdades" role="img" aria-label="Gráfico de barras agrupadas con la población de mujeres y varones por grupo de edad"></canvas>
+            </div>
+            <div class="chart-legend-inline" aria-hidden="true">
+              <span><i class="swatch swatch--women"></i> Mujeres</span>
+              <span><i class="swatch swatch--men"></i> Varones</span>
+            </div>
+            <p class="chart-note chart-note--info">
+              <strong>Nota metodológica:</strong> la hoja «12 Edades» del archivo del Censo
+              contiene la estructura por edad del <em>total del país</em>, no el desglose
+              etario de Catamarca. Se muestra tal cual surge del Excel. Los totales por sexo
+              de Catamarca (gráfico de torta) se toman de la hoja «2 Provincias».
+            </p>
+          </article>
+        </section>
+
+        <!-- ================= 03 DEPARTAMENTOS ================= -->
+        <section class="section" id="deptos" data-section aria-labelledby="deptos-title" hidden>
+          <header class="section-head is-entering">
+            <span class="eyebrow">Sección 03</span>
+            <h2 id="deptos-title">Población de los Departamentos de Catamarca</h2>
+            <p>
+              Población 2022 de cada uno de los 16 departamentos de la provincia,
+              ordenada de mayor a menor.
+            </p>
+          </header>
+
+          <div class="grid grid--chart-side">
+            <article class="card card--chart">
+              <div class="card-head">
+                <div>
+                  <h3>Habitantes por departamento</h3>
+                  <p class="card-sub">Población 2022</p>
+                </div>
+                <span class="badge">16 departamentos</span>
+              </div>
+              <div class="chart-wrap chart-wrap--deptos">
+                <canvas id="chartDeptos" role="img" aria-label="Gráfico de barras horizontales con la población 2022 de cada departamento de Catamarca"></canvas>
+              </div>
+            </article>
+
+            <article class="card card--table">
+              <div class="card-head">
+                <div>
+                  <h3>Cuadro de datos</h3>
+                  <p class="card-sub">Población 2022 y participación</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Departamento</th>
+                      <th scope="col" class="num">Población 2022</th>
+                      <th scope="col" class="num">% provincial</th>
+                    </tr>
+                  </thead>
+                  <tbody id="tablaDeptos"></tbody>
+                  <tfoot>
+                    <tr>
+                      <th scope="row">Total</th>
+                      <td class="num"><strong>429.562</strong></td>
+                      <td class="num"><strong>100%</strong></td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <div class="insights">
+            <article class="insight">
+              <p class="insight-label">Departamento Capital</p>
+              <p class="insight-value">43,5%</p>
+              <p class="insight-text">de la población provincial: 186.947 habitantes.</p>
+            </article>
+            <article class="insight">
+              <p class="insight-label">Promedio por departamento</p>
+              <p class="insight-value">26.848</p>
+              <p class="insight-text">habitantes, sobre un total de 429.562.</p>
+            </article>
+            <article class="insight">
+              <p class="insight-label">El más pequeño</p>
+              <p class="insight-value">2.022</p>
+              <p class="insight-text">habitantes en Antofagasta de la Sierra (0,47%).</p>
+            </article>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="footer">
+        <p>
+          Elaborado con datos del <strong>INDEC</strong>, Censo Nacional de Población,
+          Hogares y Viviendas 2022 (resultados definitivos).
+          <a href="https://censo.gob.ar/index.php/datos_definitivos/" target="_blank" rel="noopener">censo.gob.ar ↗</a>
+        </p>
+        <p class="footer-note">
+          Trabajo Práctico 2 · IA Generativa · Catamarca, Argentina.
+          Las hojas «12 Edades» y «13 Deptos Catamarca» corresponden al archivo
+          <em>datos_censo_2022</em>.
+        </p>
+      </footer>
+    </div>
+  </div>
+
+  <script src="assets/vendor/chart.umd.min.js" defer></script>
+  <script src="assets/data.js" defer></script>
+  <script src="assets/app.js" defer></script>
+</body>
+</html>
